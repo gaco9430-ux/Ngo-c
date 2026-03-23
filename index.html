@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đổi ' thành "</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #111;
+        color: #fff;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    .box {
+        margin-bottom: 15px;
+    }
+
+    input, button {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        margin-top: 5px;
+    }
+
+    button {
+        background: #00c853;
+        color: white;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>🔄 Đổi ' → "</h2>
+
+<div class="box">
+    <label>📂 Chọn file TXT:</label>
+    <input type="file" id="fileInput" accept=".txt">
+</div>
+
+<div class="box">
+    <label>📝 Tên file output:</label>
+    <input type="text" id="fileName" placeholder="vd: ketqua.txt">
+</div>
+
+<button onclick="processFile()">🚀 Bắt đầu</button>
+
+<script>
+function processFile() {
+    const file = document.getElementById('fileInput').files[0];
+    const fileName = document.getElementById('fileName').value || "output.txt";
+
+    if (!file) {
+        alert("Chọn file trước!");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        let text = e.target.result;
+
+        // 🔥 CHỈ DUY NHẤT 1 XỬ LÝ
+        let result = text.replace(/'/g, '"');
+
+        download(result, fileName);
+    };
+
+    reader.readAsText(file);
+}
+
+function download(content, fileName) {
+    const blob = new Blob([content], { type: "text/plain" });
+    const a = document.createElement("a");
+
+    a.href = URL.createObjectURL(blob);
+    a.download = fileName;
+    a.click();
+}
+</script>
+
+</body>
+</html>
